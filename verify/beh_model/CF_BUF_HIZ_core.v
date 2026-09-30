@@ -4,119 +4,80 @@
 // Drop this file in place of hdl/gl/CF_BUF_HIZ_core.v for simulation.
 // Do not add it to OpenLane VERILOG_FILES.
 //
-// Analog voltages are Verilog real backdoors (1-bit pins stay digital):
-//   vinp_p_v, vinn_p_v, vinp_n_v, vinn_n_v, vinp_na_v, vinn_na_v, vout_v
-//
-// Assumed protocol (ideal, not silicon-verified):
-//   * e_pd or en_pd high → powered down, vout_v = 0
-//   * default pair is vinp_p / vinn_p (AFE sensor path)
-//   * e_n_boost high selects vinp_n / vinn_n
-//   * e_na_boost high selects vinp_na / vinn_na
-//   * if both boost enables are high, the n pair wins
-//   * vout_v = selected_vinp - selected_vinn (unity differential)
-// Boost clocks, test, bias, and analog accuracy are not modeled.
+// Assumed protocol (ideal, not silicon-verified), from the vendor behavioral
+// model of s8hizbuf_pumptop:
+//   * bypass_p high → out1 follows vinp1
+//   * otherwise out1 follows vinp1 only when pd is low, enable_hv is high,
+//     and disable_p is low; else out1 is high-Z
+//   * out2 follows the same rules with vinp2, bypass_n, and disable_n
+// Gain, chop, lpwr, rail, and rc are not modeled.
+// vpwr and vgnd are the chip rails. vpb and vnb are tied inside the wrap.
+// vpwr_core, vpwr_acore, vpwrb, vpwrb_clk, vgnd1, and vgnd_core stay separate.
 
 module CF_BUF_HIZ_core (
-    tp,
-    vpb_a,
+    out1,
+    out2,
+    lpwr,
+    disable_p,
+    disable_n,
+    rail,
+    rc,
+    vgnd,
+    vgnd1,
+    vgnd_core,
+    vinp1,
+    vinp2,
     vnb,
-    vgnd_a,
-    clk2_boost,
-    clk1_boostr,
-    vbpt,
-    vbpcis,
-    vbncis,
-    vpwr_a,
-    vout,
-    vbpci,
-    vbnt,
-    ibias,
-    ion,
-    iop,
-    e_pd,
-    vbnci,
-    vbpcid,
-    vbptd,
-    vbnc,
-    vbpc,
-    en_pd,
-    vbpb,
-    vinp_n,
-    vinn_n,
-    vinp_na,
-    vinn_na,
-    vinn_p,
-    vinp_p,
-    e_na_boost,
-    e_n_boost
+    vpb,
+    vpwr,
+    vpwr_core,
+    vpwrb,
+    clk_chop,
+    gain,
+    iref,
+    iref_casc,
+    vpwrb_clk,
+    enable_hv,
+    pd,
+    bypass_p,
+    bypass_n,
+    vcm,
+    vpwr_acore
 );
-    input tp;
-    inout vpb_a;
+    output out1;
+    output out2;
+    input lpwr;
+    input disable_p;
+    input disable_n;
+    input rail;
+    input rc;
+    inout vgnd;
+    inout vgnd1;
+    inout vgnd_core;
+    input vinp1;
+    input vinp2;
     inout vnb;
-    inout vgnd_a;
-    input clk2_boost;
-    input clk1_boostr;
-    input vbpt;
-    inout vbpcis;
-    inout vbncis;
-    inout vpwr_a;
-    output vout;
-    input vbpci;
-    input vbnt;
-    input ibias;
-    inout ion;
-    inout iop;
-    input e_pd;
-    input vbnci;
-    input vbpcid;
-    input vbptd;
-    inout vbnc;
-    input vbpc;
-    input en_pd;
-    input vbpb;
-    inout vinp_n;
-    inout vinn_n;
-    inout vinp_na;
-    inout vinn_na;
-    inout vinn_p;
-    inout vinp_p;
-    input e_na_boost;
-    input e_n_boost;
+    inout vpb;
+    inout vpwr;
+    inout vpwr_core;
+    inout vpwrb;
+    input clk_chop;
+    input [1:0] gain;
+    inout iref;
+    inout iref_casc;
+    inout vpwrb_clk;
+    input enable_hv;
+    input pd;
+    input bypass_p;
+    input bypass_n;
+    inout vcm;
+    inout vpwr_acore;
 
-    localparam real V_PRESENT = 0.05;
+    assign out1 = (bypass_p == 0)
+        ? ((pd == 0 && enable_hv == 1) ? ((disable_p == 0) ? vinp1 : 1'bz) : 1'bz)
+        : vinp1;
+    assign out2 = (bypass_n == 0)
+        ? ((pd == 0 && enable_hv == 1) ? ((disable_n == 0) ? vinp2 : 1'bz) : 1'bz)
+        : vinp2;
 
-    real vinp_p_v;
-    real vinn_p_v;
-    real vinp_n_v;
-    real vinn_n_v;
-    real vinp_na_v;
-    real vinn_na_v;
-    real vout_v;
-
-    wire powered = ~e_pd & ~en_pd;
-
-    initial begin
-        vinp_p_v  = 0.0;
-        vinn_p_v  = 0.0;
-        vinp_n_v  = 0.0;
-        vinn_n_v  = 0.0;
-        vinp_na_v = 0.0;
-        vinn_na_v = 0.0;
-        vout_v    = 0.0;
-    end
-
-    always @(*) begin
-        if (!powered)
-            vout_v = 0.0;
-        else if (e_n_boost)
-            vout_v = vinp_n_v - vinn_n_v;
-        else if (e_na_boost)
-            vout_v = vinp_na_v - vinn_na_v;
-        else
-            vout_v = vinp_p_v - vinn_p_v;
-    end
-
-    assign vout = (powered && (vout_v > V_PRESENT)) ? 1'b1 : 1'b0;
-    assign ion  = 1'bz;
-    assign iop  = 1'bz;
 endmodule

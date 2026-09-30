@@ -7,16 +7,16 @@ info:
   license: proprietary
   author: ChipFoundry
   email: support@chipfoundry.io
-  version: 0.2.6
-  date: 9-25-2026
+  version: 0.2.7
+  date: 9-29-2026
   category: analog
   tags:
   - CF_BUF_HIZ
   bus: n/a
   type: hard
   maturity: Production
-  width: '246.52'
-  height: '419.97'
+  width: '621'
+  height: '440'
   technology: sky130
   digital_supply_voltage: n/a
   analog_supply_voltage: n/a

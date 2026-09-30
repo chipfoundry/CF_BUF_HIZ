@@ -6,323 +6,337 @@ MACRO CF_BUF_HIZ
   CLASS BLOCK ;
   ORIGIN 0 0 ;
   FOREIGN CF_BUF_HIZ 0 0 ;
-  SIZE 246.52 BY 419.97 ;
-  PIN tp
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 106.245 301.56 106.385 302.155 ;
-    END
-  END tp
-  PIN vgnd
-    DIRECTION INPUT ;
-    USE GROUND ;
-    PORT
-      LAYER met1 ;
-        RECT 231.225 376.455 231.515 376.985 ;
-      LAYER met2 ;
-        RECT 231.225 376.455 231.515 376.985 ;
-      LAYER met3 ;
-        RECT 231.205 376.455 231.79 376.985 ;
-      LAYER met1 ;
-        RECT 228.235 376.455 229.115 376.985 ;
-      LAYER met2 ;
-        RECT 228.235 376.455 229.115 376.985 ;
-      LAYER met3 ;
-        RECT 228.235 376.455 231.79 376.985 ;
-        RECT 1.23 405.47 245.29 408.57 ;
-      LAYER met4 ;
-        RECT 20 0 23.1 419.97 ;
-        RECT 50 0 53.1 419.97 ;
-        RECT 80 0 83.1 419.97 ;
-        RECT 110 0 113.1 419.97 ;
-        RECT 140 0 143.1 419.97 ;
-        RECT 170 0 173.1 419.97 ;
-        RECT 200 0 203.1 419.97 ;
-        RECT 230 0 233.1 419.97 ;
-    END
-  END vgnd
-  PIN clk2_boost
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 104.445 301.56 104.785 302.155 ;
-    END
-  END clk2_boost
-  PIN clk1_boostr
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 105.01 301.56 105.15 302.155 ;
-    END
-  END clk1_boostr
-  PIN vbpt
+  SIZE 621 BY 440 ;
+  PIN bypass_n
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 228.935 148.335 246.52 148.475 ;
-        RECT 228.94 148.21 229.33 148.6 ;
-      LAYER met3 ;
-        RECT 225.115 148.195 229.345 148.615 ;
-        RECT 225.115 148.195 225.535 184.89 ;
-      LAYER met2 ;
-        RECT 225.08 184.485 225.565 184.875 ;
-        RECT 225.08 184.61 225.55 184.75 ;
+        RECT 0 223.61 22.42 224.01 ;
     END
-  END vbpt
-  PIN vbpcis
+  END bypass_n
+  PIN clk_chop
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 248.225 0 248.525 28.015 ;
+    END
+  END clk_chop
+  PIN disable_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 243.225 0 243.525 28.83 ;
+    END
+  END disable_n
+  PIN disable_p
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 242.225 0 242.525 28.63 ;
+    END
+  END disable_p
+  PIN enable_hv
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 240.225 0 240.525 27.45 ;
+    END
+  END enable_hv
+  PIN gain[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 245.225 0 245.525 30.01 ;
+    END
+  END gain[0]
+  PIN gain[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 244.225 0 244.525 29.55 ;
+    END
+  END gain[1]
+  PIN lpwr
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 250.025 0 251.025 27.31 ;
+    END
+  END lpwr
+  PIN rail
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 247.225 0 247.525 28.73 ;
+    END
+  END rail
+  PIN rc
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 246.225 0 246.525 30.48 ;
+    END
+  END rc
+  PIN vgnd1
     DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 224.955 183.825 225.625 184.215 ;
+        RECT 235.725 0 239.885 22.82 ;
     END
-  END vbpcis
-  PIN vbncis
+  END vgnd1
+  PIN vgnd_core
     DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 222.63 160.17 223.11 160.56 ;
+        RECT 233.385 0 235.385 31.915 ;
     END
-  END vbncis
-  PIN vpwr
+  END vgnd_core
+  PIN vinp2
     DIRECTION INPUT ;
-    USE POWER ;
+    USE SIGNAL ;
     PORT
-      LAYER met1 ;
-        RECT 230.725 376.455 231.015 376.985 ;
       LAYER met2 ;
-        RECT 230.725 375.675 231.015 376.985 ;
-      LAYER met3 ;
-        RECT 216.31 375.675 231.035 376.155 ;
-      LAYER met1 ;
-        RECT 229.6 376.455 230.48 376.985 ;
-      LAYER met2 ;
-        RECT 229.6 375.675 230.48 376.985 ;
-      LAYER met3 ;
-        RECT 216.31 375.675 230.48 376.155 ;
-        RECT 1.23 410.27 245.29 413.37 ;
-      LAYER met4 ;
-        RECT 5 0 8.1 419.97 ;
-        RECT 35 0 38.1 419.97 ;
-        RECT 65 0 68.1 419.97 ;
-        RECT 95 0 98.1 419.97 ;
-        RECT 125 0 128.1 419.97 ;
-        RECT 155 0 158.1 419.97 ;
-        RECT 185 0 188.1 419.97 ;
-        RECT 215 0 218.1 419.97 ;
+        RECT 0 163.98 19.55 164.38 ;
     END
-  END vpwr
-  PIN vout
+  END vinp2
+  PIN vpwr_core
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 160.3 0 164.07 29.385 ;
+    END
+  END vpwr_core
+  PIN vpwrb
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 253.025 0 254.025 27.36 ;
+        RECT 253.025 27.36 254.025 27.425 ;
+        RECT 253.025 27.425 254.09 27.49 ;
+        RECT 253.025 27.49 254.155 27.495 ;
+        RECT 253.025 27.495 254.16 28.145 ;
+        RECT 253.09 28.145 254.16 28.21 ;
+        RECT 253.155 28.21 254.16 28.275 ;
+        RECT 253.16 28.275 254.16 28.28 ;
+        RECT 253.16 28.28 254.16 30.525 ;
+    END
+  END vpwrb
+  PIN vpwrb_clk
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 259.025 0 260.025 26.95 ;
+    END
+  END vpwrb_clk
+  PIN out2
     DIRECTION OUTPUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 142.875 90.545 143.605 90.98 ;
+        RECT 0 224.51 19.13 225.25 ;
     END
-  END vout
-  PIN vbpci
+  END out2
+  PIN vinp1
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 228.935 150.015 246.52 150.155 ;
+        RECT 587.77 152.055 621 152.355 ;
     END
-  END vbpci
-  PIN vbnt
-    DIRECTION INPUT ;
+  END vinp1
+  PIN iref
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 226.135 129.44 226.525 129.83 ;
+        RECT 572.475 242.305 621 242.705 ;
     END
-  END vbnt
-  PIN ibias
-    DIRECTION INPUT ;
+  END iref
+  PIN vcm
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 167.59 333.55 168.075 333.94 ;
+        RECT 554.565 240.585 621 241.065 ;
+    END
+  END vcm
+  PIN out1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 554.565 244.86 621 245.5 ;
+    END
+  END out1
+  PIN iref_casc
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 572.46 241.55 621 241.95 ;
+    END
+  END iref_casc
+  PIN vpwr
+    DIRECTION INPUT ;
+    USE POWER ;
+    PORT
+      LAYER met2 ;
+        RECT 26.22 423.975 36.22 425 ;
+        RECT 26.22 414.37 277.845 423.975 ;
+        RECT 241.885 423.975 252.33 423.99 ;
+        RECT 30.98 423.975 31.46 433.4 ;
+        RECT 15.395 225.975 16.395 423.55 ;
+        RECT 15.395 423.55 19.58 424.665 ;
+        RECT 18.58 357.745 19.58 423.55 ;
+        RECT 18.58 424.665 19.58 425 ;
+        RECT 15.655 225.975 16.135 433.4 ;
+      LAYER met4 ;
+        RECT 5 0 8.1 440 ;
+        RECT 35 0 38.1 440 ;
+        RECT 65 0 68.1 440 ;
+        RECT 95 0 98.1 440 ;
+        RECT 125 0 128.1 440 ;
+        RECT 155 0 158.1 440 ;
+        RECT 185 0 188.1 440 ;
+        RECT 215 0 218.1 440 ;
+        RECT 245 0 248.1 440 ;
+        RECT 275 0 278.1 440 ;
+        RECT 305 0 308.1 440 ;
+        RECT 335 0 338.1 440 ;
+        RECT 365 0 368.1 440 ;
+        RECT 395 0 398.1 440 ;
+        RECT 425 0 428.1 440 ;
+        RECT 455 0 458.1 440 ;
+        RECT 485 0 488.1 440 ;
+        RECT 515 0 518.1 440 ;
+        RECT 545 0 548.1 440 ;
+        RECT 575 0 578.1 440 ;
+        RECT 605 0 608.1 440 ;
       LAYER met3 ;
-        RECT 167.625 333.535 168.045 333.955 ;
-        RECT 167.625 313.39 168.045 333.955 ;
-      LAYER met2 ;
-        RECT 167.59 313.405 168.075 313.795 ;
-        RECT 167.59 313.55 167.725 313.65 ;
+        RECT 1.23 430.3 619.77 433.4 ;
     END
-  END ibias
-  PIN ion
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 104.89 14.91 105.06 15.4 ;
-    END
-  END ion
-  PIN iop
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 105.985 14.91 106.155 15.4 ;
-    END
-  END iop
-  PIN e_pd
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 226.075 379.46 226.415 380.015 ;
-      LAYER li1 ;
-        RECT 118.26 131.855 118.435 132.01 ;
-    END
-  END e_pd
-  PIN vbnci
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met2 ;
-        RECT 226.135 127.765 226.525 128.155 ;
-    END
-  END vbnci
-  PIN vbpcid
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met2 ;
-        RECT 230.61 92.515 246.52 92.655 ;
-    END
-  END vbpcid
-  PIN vbptd
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met2 ;
-        RECT 230.61 93.365 246.52 93.505 ;
-    END
-  END vbptd
-  PIN vbnc
+  END vpwr
+  PIN vpwr_acore
     DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 224.265 325.325 224.655 325.715 ;
+        RECT 554.565 246.23 621 246.73 ;
     END
-  END vbnc
-  PIN vbpc
+  END vpwr_acore
+  PIN pd
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 225.635 277.97 226.025 278.36 ;
+        RECT 166.905 0 167.125 16.69 ;
+        RECT 166.465 16.69 167.125 16.95 ;
+        RECT 166.905 16.95 167.125 32.38 ;
     END
-  END vbpc
-  PIN en_pd
+  END pd
+  PIN vgnd
     DIRECTION INPUT ;
-    USE SIGNAL ;
+    USE GROUND ;
     PORT
-      LAYER met1 ;
-        RECT 226.58 379.46 226.73 380.015 ;
+      LAYER met2 ;
+        RECT 279.89 376.105 280.89 425 ;
+        RECT 280.15 376.105 280.63 428.6 ;
+        RECT 281.39 414 291.39 425 ;
+        RECT 286.15 414 286.63 428.6 ;
+      LAYER met4 ;
+        RECT 20 0 23.1 440 ;
+        RECT 50 0 53.1 440 ;
+        RECT 80 0 83.1 440 ;
+        RECT 110 0 113.1 440 ;
+        RECT 140 0 143.1 440 ;
+        RECT 170 0 173.1 440 ;
+        RECT 200 0 203.1 440 ;
+        RECT 230 0 233.1 440 ;
+        RECT 260 0 263.1 440 ;
+        RECT 290 0 293.1 440 ;
+        RECT 320 0 323.1 440 ;
+        RECT 350 0 353.1 440 ;
+        RECT 380 0 383.1 440 ;
+        RECT 410 0 413.1 440 ;
+        RECT 440 0 443.1 440 ;
+        RECT 470 0 473.1 440 ;
+        RECT 500 0 503.1 440 ;
+        RECT 530 0 533.1 440 ;
+        RECT 560 0 563.1 440 ;
+        RECT 590 0 593.1 440 ;
+      LAYER met3 ;
+        RECT 1.23 425.5 619.77 428.6 ;
     END
-  END en_pd
-  PIN vbpb
+  END vgnd
+  PIN bypass_p
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 217.16 224.505 217.565 224.895 ;
+        RECT 552.965 244.03 621 244.33 ;
     END
-  END vbpb
-  PIN vinp_n
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 102.775 300.345 102.92 300.92 ;
-    END
-  END vinp_n
-  PIN vinn_n
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 103.095 300.335 103.435 300.91 ;
-    END
-  END vinn_n
-  PIN vinp_na
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 102.415 300.345 102.56 300.92 ;
-    END
-  END vinp_na
-  PIN vinn_na
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 102.025 300.345 102.17 300.92 ;
-    END
-  END vinn_na
-  PIN vinn_p
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 101.285 299.635 101.43 300.21 ;
-    END
-  END vinn_p
-  PIN vinp_p
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 101.66 299.92 101.805 300.495 ;
-    END
-  END vinp_p
-  PIN e_na_boost
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 105.52 301.56 105.66 302.155 ;
-    END
-  END e_na_boost
-  PIN e_n_boost
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER met1 ;
-        RECT 105.875 301.56 106.015 302.155 ;
-    END
-  END e_n_boost
+  END bypass_p
   OBS
     LAYER li1 ;
-      RECT 0 0 246.52 419.97 ;
+      RECT 0 0 621 440 ;
     LAYER met1 ;
-      RECT 0 0 15 419.97 ;
-      RECT 231.52 0 246.52 419.97 ;
-      RECT 15 0 104.89 15 ;
-      RECT 104.89 0 105.06 14.91 ;
-      RECT 105.06 0 105.985 15 ;
-      RECT 105.985 0 106.155 14.91 ;
-      RECT 106.155 0 231.52 15 ;
-      RECT 15 404.97 231.52 419.97 ;
+      RECT 0 0 15 440 ;
+      RECT 606 0 621 440 ;
+      RECT 15 0 606 15 ;
+      RECT 15 425 606 440 ;
     LAYER met2 ;
-      RECT 0 0 15 419.97 ;
-      RECT 231.52 0 246.52 92.515 ;
-      RECT 231.52 92.655 246.52 93.365 ;
-      RECT 231.52 93.505 246.52 148.335 ;
-      RECT 231.52 148.475 246.52 150.015 ;
-      RECT 231.52 150.155 246.52 419.97 ;
-      RECT 15 0 231.52 15 ;
-      RECT 15 404.97 231.52 419.97 ;
+      RECT 0 0 15 163.98 ;
+      RECT 0 164.38 15 223.61 ;
+      RECT 0 224.01 15 224.51 ;
+      RECT 0 225.25 15 440 ;
+      RECT 606 0 621 152.055 ;
+      RECT 606 152.355 621 240.585 ;
+      RECT 606 241.065 621 241.55 ;
+      RECT 606 241.95 621 242.305 ;
+      RECT 606 242.705 621 244.03 ;
+      RECT 606 244.33 621 244.86 ;
+      RECT 606 245.5 621 246.23 ;
+      RECT 606 246.73 621 440 ;
+      RECT 15 0 160.3 15 ;
+      RECT 164.07 0 166.905 15 ;
+      RECT 167.125 0 233.385 15 ;
+      RECT 235.385 0 235.725 15 ;
+      RECT 239.885 0 240.225 15 ;
+      RECT 240.525 0 242.225 15 ;
+      RECT 242.525 0 243.225 15 ;
+      RECT 243.525 0 244.225 15 ;
+      RECT 244.525 0 245.225 15 ;
+      RECT 245.525 0 246.225 15 ;
+      RECT 246.525 0 247.225 15 ;
+      RECT 247.525 0 248.225 15 ;
+      RECT 248.525 0 250.025 15 ;
+      RECT 251.025 0 253.025 15 ;
+      RECT 254.025 0 259.025 15 ;
+      RECT 260.025 0 606 15 ;
+      RECT 15 425 15.655 440 ;
+      RECT 15.655 433.4 16.135 440 ;
+      RECT 16.135 425 30.98 440 ;
+      RECT 30.98 433.4 31.46 440 ;
+      RECT 31.46 425 280.15 440 ;
+      RECT 280.15 428.6 280.63 440 ;
+      RECT 280.63 425 286.15 440 ;
+      RECT 286.15 428.6 286.63 440 ;
+      RECT 286.63 425 606 440 ;
   END
 END CF_BUF_HIZ
 

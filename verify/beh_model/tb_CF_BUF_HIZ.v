@@ -8,80 +8,71 @@ module tb_CF_BUF_HIZ;
 
     reg vpwr;
     reg vgnd;
-    reg e_pd;
-    reg en_pd;
-    reg e_n_boost;
-    reg e_na_boost;
-    reg tp;
-    reg clk1_boostr;
-    reg clk2_boost;
-    reg ibias;
-    reg vbpt;
-    reg vbnt;
-    reg vbpb;
-    reg vbpc;
-    reg vbpci;
-    reg vbnci;
-    reg vbpcid;
-    reg vbptd;
+    reg lpwr;
+    reg rail;
+    reg rc;
+    reg clk_chop;
+    reg enable_hv;
+    reg pd;
+    reg disable_p;
+    reg disable_n;
+    reg bypass_p;
+    reg bypass_n;
+    reg vinp1;
+    reg vinp2;
+    reg [1:0] gain;
 
-    wire vout;
-    wire vbpcis;
-    wire vbncis;
-    wire vbnc;
-    wire ion;
-    wire iop;
-    wire vinp_p;
-    wire vinn_p;
-    wire vinp_n;
-    wire vinn_n;
-    wire vinp_na;
-    wire vinn_na;
+    wire out1;
+    wire out2;
+    wire vgnd1;
+    wire vgnd_core;
+    wire vpwr_core;
+    wire vpwrb;
+    wire vpwrb_clk;
+    wire vpwr_acore;
+    wire iref;
+    wire iref_casc;
+    wire vcm;
 
     CF_BUF_HIZ u_hiz (
-        .tp(tp),
+        .out1(out1),
+        .out2(out2),
+        .lpwr(lpwr),
+        .disable_p(disable_p),
+        .disable_n(disable_n),
+        .rail(rail),
+        .rc(rc),
         .vgnd(vgnd),
-        .clk2_boost(clk2_boost),
-        .clk1_boostr(clk1_boostr),
-        .vbpt(vbpt),
-        .vbpcis(vbpcis),
-        .vbncis(vbncis),
+        .vgnd1(vgnd1),
+        .vgnd_core(vgnd_core),
+        .vinp1(vinp1),
+        .vinp2(vinp2),
         .vpwr(vpwr),
-        .vout(vout),
-        .vbpci(vbpci),
-        .vbnt(vbnt),
-        .ibias(ibias),
-        .ion(ion),
-        .iop(iop),
-        .e_pd(e_pd),
-        .vbnci(vbnci),
-        .vbpcid(vbpcid),
-        .vbptd(vbptd),
-        .vbnc(vbnc),
-        .vbpc(vbpc),
-        .en_pd(en_pd),
-        .vbpb(vbpb),
-        .vinp_n(vinp_n),
-        .vinn_n(vinn_n),
-        .vinp_na(vinp_na),
-        .vinn_na(vinn_na),
-        .vinn_p(vinn_p),
-        .vinp_p(vinp_p),
-        .e_na_boost(e_na_boost),
-        .e_n_boost(e_n_boost)
+        .vpwr_core(vpwr_core),
+        .vpwrb(vpwrb),
+        .clk_chop(clk_chop),
+        .gain(gain),
+        .iref(iref),
+        .iref_casc(iref_casc),
+        .vpwrb_clk(vpwrb_clk),
+        .enable_hv(enable_hv),
+        .pd(pd),
+        .bypass_p(bypass_p),
+        .bypass_n(bypass_n),
+        .vcm(vcm),
+        .vpwr_acore(vpwr_acore)
     );
 
-    task expect_v;
-        input real got;
-        input real exp;
-        input real tol;
-        input [8*32-1:0] tag;
+    task expect_bit;
+        input got;
+        input exp;
+        input [8*48-1:0] tag;
         begin
-            if (got < exp - tol || got > exp + tol) begin
-                $display("FAIL %s got=%g exp=%g", tag, got, exp);
+            if (got !== exp) begin
+                $display("FAIL %s got=%b exp=%b", tag, got, exp);
                 errors = errors + 1;
             end else begin
-                $display("PASS %s %g", tag, got);
+                $display("PASS %s %b", tag, got);
             end
         end
     endtask
@@ -90,76 +81,59 @@ module tb_CF_BUF_HIZ;
         errors = 0;
         vpwr = 1'b1;
         vgnd = 1'b0;
-        e_pd = 1'b0;
-        en_pd = 1'b0;
-        e_n_boost = 1'b0;
-        e_na_boost = 1'b0;
-        tp = 1'b0;
-        clk1_boostr = 1'b0;
-        clk2_boost = 1'b0;
-        ibias = 1'b1;
-        vbpt = 1'b1;
-        vbnt = 1'b1;
-        vbpb = 1'b1;
-        vbpc = 1'b1;
-        vbpci = 1'b1;
-        vbnci = 1'b1;
-        vbpcid = 1'b0;
-        vbptd = 1'b0;
-
-        u_hiz.u_core.vinp_p_v  = 1.2;
-        u_hiz.u_core.vinn_p_v  = 0.2;
-        u_hiz.u_core.vinp_n_v  = 0.8;
-        u_hiz.u_core.vinn_n_v  = 0.1;
-        u_hiz.u_core.vinp_na_v = 0.5;
-        u_hiz.u_core.vinn_na_v = 0.4;
+        lpwr = 1'b0;
+        rail = 1'b0;
+        rc = 1'b0;
+        clk_chop = 1'b0;
+        gain = 2'b00;
+        vinp1 = 1'b1;
+        vinp2 = 1'b0;
+        enable_hv = 1'b1;
+        pd = 1'b0;
+        disable_p = 1'b0;
+        disable_n = 1'b0;
+        bypass_p = 1'b0;
+        bypass_n = 1'b0;
         #1;
-        expect_v(u_hiz.u_core.vout_v, 1.0, 1e-9, "p path");
-        if (vout !== 1'b1) begin
-            $display("FAIL vout pin not driven on p path");
-            errors = errors + 1;
+        expect_bit(out1, 1'b1, "out1 follows vinp1");
+        expect_bit(out2, 1'b0, "out2 follows vinp2");
+
+        pd = 1'b1;
+        #1;
+        expect_bit(out1, 1'bz, "out1 high-Z in power-down");
+        expect_bit(out2, 1'bz, "out2 high-Z in power-down");
+
+        pd = 1'b0;
+        disable_p = 1'b1;
+        #1;
+        expect_bit(out1, 1'bz, "out1 high-Z when disable_p");
+        expect_bit(out2, 1'b0, "out2 still follows vinp2");
+
+        disable_p = 1'b0;
+        disable_n = 1'b1;
+        #1;
+        expect_bit(out2, 1'bz, "out2 high-Z when disable_n");
+
+        disable_n = 1'b0;
+        enable_hv = 1'b0;
+        #1;
+        expect_bit(out1, 1'bz, "out1 high-Z without enable_hv");
+
+        enable_hv = 1'b1;
+        pd = 1'b1;
+        bypass_p = 1'b1;
+        bypass_n = 1'b1;
+        vinp1 = 1'b0;
+        vinp2 = 1'b1;
+        #1;
+        expect_bit(out1, 1'b0, "bypass_p passes vinp1");
+        expect_bit(out2, 1'b1, "bypass_n passes vinp2");
+
+        if (errors != 0) begin
+            $display("FAILED %0d", errors);
+            $fatal(1);
         end
-
-        e_n_boost = 1'b1;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.7, 1e-9, "n boost");
-
-        e_na_boost = 1'b1;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.7, 1e-9, "n wins both boosts");
-
-        e_n_boost = 1'b0;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.1, 1e-9, "na boost");
-
-        e_na_boost = 1'b0;
-        e_pd = 1'b1;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.0, 1e-12, "e_pd");
-        if (vout !== 1'b0) begin
-            $display("FAIL vout pin not low in e_pd");
-            errors = errors + 1;
-        end
-
-        e_pd = 1'b0;
-        en_pd = 1'b1;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.0, 1e-12, "en_pd");
-
-        en_pd = 1'b0;
-        u_hiz.u_core.vinp_p_v = 0.02;
-        u_hiz.u_core.vinn_p_v = 0.0;
-        #1;
-        expect_v(u_hiz.u_core.vout_v, 0.02, 1e-12, "below V_PRESENT");
-        if (vout !== 1'b0) begin
-            $display("FAIL vout pin driven below V_PRESENT");
-            errors = errors + 1;
-        end
-
-        if (errors == 0)
-            $display("CF_BUF_HIZ behavioral self-check passed");
-        else
-            $display("CF_BUF_HIZ behavioral self-check FAILED %0d", errors);
-        $finish(errors != 0);
+        $display("ALL PASS");
+        $finish;
     end
 endmodule
