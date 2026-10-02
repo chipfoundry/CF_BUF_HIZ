@@ -25,7 +25,7 @@ shorted to chip `vpwr` / `vgnd`.
 
 ```bash
 pip install cf-ipm
-ipm install CF_BUF_HIZ --version 0.2.7
+ipm install CF_BUF_HIZ --version 0.2.8
 ```
 
 Use `hdl/gl/CF_BUF_HIZ.v` as the customer blackbox, `layout/lef/CF_BUF_HIZ.lef`
@@ -116,3 +116,4 @@ In OpenLane / LibreLane, hook chip PDN with
 | 0.2.5 | 2026-09-25 | Core `cmm1`/`cmm2` waffleDrop (62/24, 105/52) so fillgen does not overwrite analog. LI fill-block remains `li1.blockage` 67/10. |
 | 0.2.6 | 2026-09-25 | Customer README. Marketplace listing is published. No Liberty; functional sim uses `verify/beh_model`. |
 | 0.2.7 | 2026-09-29 | Ship the public cell `s8hizbuf_pumptop` (591 × 410 µm leaf). Extra supplies stay customer signal ports. |
+| 0.2.8 | 2026-10-02 | Core obstruction matches the vendor abstract. No BROS pins are tied inside the wrapper. |
