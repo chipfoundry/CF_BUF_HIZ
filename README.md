@@ -25,7 +25,7 @@ shorted to chip `vpwr` / `vgnd`.
 
 ```bash
 pip install cf-ipm
-ipm install CF_BUF_HIZ --version 0.2.9
+ipm install CF_BUF_HIZ --version 0.2.10
 ```
 
 Use `hdl/gl/CF_BUF_HIZ.v` as the customer blackbox, `layout/lef/CF_BUF_HIZ.lef`
@@ -118,3 +118,4 @@ In OpenLane / LibreLane, hook chip PDN with
 | 0.2.7 | 2026-09-29 | Ship the public cell `s8hizbuf_pumptop` (591 × 410 µm leaf). Extra supplies stay customer signal ports. |
 | 0.2.8 | 2026-10-02 | Core obstruction matches the vendor abstract. No BROS pins are tied inside the wrapper. |
 | 0.2.9 | 2026-11-07 | Leaf GDS carries wafflefill so pre-merge density passes. WaffleDrop still keeps chip fill out of the block. |
+| 0.2.10 | 2026-12-07 | Wafflefill removed inside the capacitor regions and on met4/met5. The met2 halo is sealed so parent routes cannot cross pin stems. The met3 fill and waffleDrop are kept. |
